@@ -1,0 +1,17 @@
+# Личные данные преподавателя и учеников
+/students/
+/notes/
+/LOCAL.md
+/ChatExport*/
+
+# Результаты сборки и локальное окружение
+**/build/
+__pycache__/
+*.py[cod]
+.venv/
+.DS_Store
+Thumbs.db
+.env
+.env.*
+.idea/
+.vscode/

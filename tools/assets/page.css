@@ -1,0 +1,111 @@
+/* Внешний вид карточек на доске и листа преподавателя. */
+
+:root {
+  --text: #1e1e1e;
+  --muted: #6b7280;
+  --border: #d6d9e0;
+  --theory: #2f6fdb;
+  --example: #1f9d55;
+  --task: #e8590c;
+  --other: #6b7280;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--text);
+  font-family: "PT Sans", "Helvetica Neue", Arial, sans-serif;
+}
+
+.katex { font-size: 1.12em; }
+.katex-display { margin: 0.45em 0; }
+.tex-error { color: #d00; background: #fee; font-family: monospace; }
+
+/* ---------- Карточки на доске ---------- */
+
+body.board #root { position: relative; }
+
+.card {
+  position: absolute;
+  top: 0;
+  left: 0;
+  box-sizing: border-box;
+  background: #fff;
+  border: 1.5px solid var(--border);
+  border-top: 6px solid var(--accent);
+  border-radius: 14px;
+  padding: 16px 24px 18px;
+  font-size: 21px;
+  line-height: 1.45;
+  --accent: var(--other);
+}
+.kind-theory { --accent: var(--theory); }
+.kind-example { --accent: var(--example); }
+.kind-task { --accent: var(--task); }
+
+.card-head {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.badge {
+  flex: none;
+  font-size: 17px;
+  font-weight: 700;
+  color: #fff;
+  background: var(--accent);
+  padding: 2px 12px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.card-title { font-size: 22px; font-weight: 700; line-height: 1.25; }
+
+.card-body > :first-child { margin-top: 0; }
+.card-body > :last-child { margin-bottom: 0; }
+
+/* ---------- Общие элементы содержимого ---------- */
+
+p { margin: 0 0 0.5em; }
+ul, ol { margin: 0.2em 0 0.5em; padding-left: 1.4em; }
+li { margin: 0.15em 0; }
+h3 { font-size: 1.05em; margin: 0.8em 0 0.3em; }
+h4 { font-size: 1em; margin: 0.6em 0 0.2em; color: var(--muted); }
+strong { font-weight: 700; }
+hr { border: none; border-top: 1px dashed var(--border); margin: 0.7em 0; }
+code { font-family: "PT Mono", Menlo, monospace; font-size: 0.9em; }
+
+blockquote {
+  margin: 0.5em 0;
+  padding: 0.4em 0.8em;
+  background: #fff8db;
+  border-left: 4px solid #f2c94c;
+  border-radius: 6px;
+}
+blockquote p:last-child { margin-bottom: 0; }
+
+table { border-collapse: collapse; margin: 0.4em 0 0.6em; }
+th, td { border: 1px solid var(--border); padding: 0.2em 0.6em; text-align: center; }
+th { background: #f3f4f6; }
+
+img { display: block; max-width: 100%; margin: 0.4em auto; }
+
+/* ---------- Лист преподавателя (PDF) ---------- */
+
+@page { size: A4; margin: 14mm 15mm; }
+
+body.teacher { background: #fff; font-size: 12pt; line-height: 1.4; }
+body.teacher h1 { font-size: 17pt; margin: 0 0 2mm; }
+body.teacher h2 { font-size: 13.5pt; margin: 6mm 0 2.5mm; padding-bottom: 1mm; border-bottom: 1.5px solid #333; }
+body.teacher h2.answers { break-before: page; }
+body.teacher .meta { color: var(--muted); margin-bottom: 3mm; }
+body.teacher .t-item { margin: 0 0 3.5mm; break-inside: avoid; }
+body.teacher .t-label { font-weight: 700; }
+body.teacher .t-body { margin-left: 5mm; }
+body.teacher .t-field { margin: 0.5mm 0 0.5mm 5mm; }
+body.teacher img { max-height: 65mm; margin: 1mm 0; }
+
+/* Строчная формула не разрывается переносом строки (длинные — выносить в $$...$$). */
+p .katex, li .katex, td .katex, blockquote .katex { white-space: nowrap; }
+.katex-display .katex { white-space: normal; }
