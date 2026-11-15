@@ -347,6 +347,14 @@ def slug(s):
     return s[:40] or "card"
 
 
+def display_path(path, start=None):
+    """На Windows путь к другому диску можно показать только как абсолютный."""
+    try:
+        return os.path.relpath(path, start)
+    except ValueError:
+        return os.path.abspath(path)
+
+
 def build(md_path, args):
     md_path = os.path.abspath(md_path)
     base_dir = os.path.dirname(md_path)
@@ -416,7 +424,6 @@ def build(md_path, args):
     with open(json_path, "w", encoding="utf-8") as f:
         f.write(clip)
 
-    rel = lambda p: os.path.relpath(p)  # noqa: E731
     counts = {k: sum(1 for c in cards if c["kind"] == k) for k in ("theory", "example", "task", "other")}
     print(
         f"Готово. Карточек: {len(cards)} "
@@ -424,10 +431,10 @@ def build(md_path, args):
         + (f", прочее {counts['other']}" if counts["other"] else "")
         + ")"
     )
-    print(f"  JSON для доски:      {rel(json_path)}  ({len(clip) / 1024 / 1024:.1f} МБ)")
+    print(f"  JSON для доски:      {display_path(json_path)}  ({len(clip) / 1024 / 1024:.1f} МБ)")
     if pdf_path:
-        print(f"  Лист преподавателя:  {rel(pdf_path)}")
-    print(f"  Картинки карточек:   {rel(cards_dir)}/")
+        print(f"  Лист преподавателя:  {display_path(pdf_path)}")
+    print(f"  Картинки карточек:   {display_path(cards_dir)}/")
     if not args.no_copy:
         if copy_to_clipboard(clip):
             print("JSON скопирован в буфер обмена — вставьте на доску: Cmd+V (macOS) / Ctrl+V (Windows/Linux).")

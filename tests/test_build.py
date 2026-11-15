@@ -2,6 +2,7 @@ import argparse
 import contextlib
 import io
 import json
+import ntpath
 import os
 from pathlib import Path
 import shutil
@@ -18,6 +19,18 @@ from chrome import Chrome, browser_candidates
 
 
 class BuildTests(unittest.TestCase):
+    def test_output_path_on_another_windows_drive(self):
+        with patch.object(build.os, "path", ntpath):
+            path = r"C:\Temp\Урок\build\lesson-board.json"
+            self.assertEqual(build.display_path(path, r"D:\project"), path)
+
+    def test_output_path_on_same_windows_drive_stays_relative(self):
+        with patch.object(build.os, "path", ntpath):
+            self.assertEqual(
+                build.display_path(r"D:\project\build\lesson-board.json", r"D:\project"),
+                r"build\lesson-board.json",
+            )
+
     def test_documented_frontmatter_and_quoted_hash(self):
         meta, body = build.parse_frontmatter('---\nwidth: 620 # px\ntopic: "Задача #1" # пояснение\nlock: true # да\n---\n## Задача 1\n')
         self.assertEqual(int(meta["width"]), 620)
