@@ -15,6 +15,7 @@ from unittest.mock import patch
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 import build
+import material_html
 from chrome import Chrome, browser_candidates
 
 
@@ -108,6 +109,21 @@ class BrowserTests(unittest.TestCase):
         self.assertEqual(len(data["elements"]), 7)
         self.assertEqual(len(list((out / "lesson-cards").glob("*.png"))), 7)
         self.assertFalse(list(out.glob("*.pdf")))
+
+    def test_html_handout_keeps_rendered_math_and_teacher_fields(self):
+        source = self.folder / "homework.md"
+        source.write_text(
+            "# Домашнее задание\n\n## Задача 1\nВычислите $2^3$.\n\n"
+            "**Решение:** $2 \\cdot 2 \\cdot 2 = 8$.\n\n**Ответ:** $8$.\n",
+            encoding="utf-8",
+        )
+        with contextlib.redirect_stdout(io.StringIO()):
+            material_html.export(source)
+        html = (self.folder / "homework-view.html").read_text(encoding="utf-8")
+        self.assertIn("<h1>Домашнее задание</h1>", html)
+        self.assertEqual(html.count('class="katex"'), 3)
+        self.assertLess(html.index("Вычислите"), html.index("Решение:"))
+        self.assertLess(html.index("Решение:"), html.index("Ответ:"))
 
     def test_invalid_formula_in_hidden_answer_blocks_build(self):
         lesson = self.folder / "lesson.md"
