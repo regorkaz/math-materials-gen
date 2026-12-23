@@ -6,7 +6,7 @@
     python3 tools/build.py путь/к/build/lesson-board.json   # только скопировать готовый JSON
 
 Результат кладётся в папку build/ рядом с исходным файлом:
-    <имя>-board.json   — вставка в Excalidraw (Cmd+V на доске)
+    <имя>-board.json   — вставка на доску (Cmd+V или Ctrl+V)
     <имя>-teacher.pdf  — лист преподавателя (только с флагом --pdf)
     <имя>-cards/       — PNG-картинки карточек (для предпросмотра)
 
@@ -230,7 +230,7 @@ def page_html():
     )
 
 
-# ---------------------------------------------------------------- Excalidraw
+# ---------------------------------------------------------------- данные для доски
 
 
 def rand_id(n=20):
@@ -334,7 +334,7 @@ def copy_board_file(path):
     except ValueError as exc:
         raise BuildError("Файл не содержит корректный JSON.") from exc
     if not isinstance(data, dict) or data.get("type") != "excalidraw/clipboard":
-        raise BuildError("Это не JSON для буфера Excalidraw.")
+        raise BuildError("Ожидался JSON для вставки на доску.")
     if not copy_to_clipboard(text):
         raise BuildError("Не удалось скопировать JSON в буфер обмена. Готовый файл сохранён.")
 
@@ -465,7 +465,7 @@ def report_errors(errors, force):
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Markdown → карточки для Excalidraw + лист преподавателя")
+    ap = argparse.ArgumentParser(description="Markdown → карточки для доски + лист преподавателя")
     ap.add_argument("file", help="lesson.md / homework.md или готовый *-board.json")
     ap.add_argument("--no-copy", action="store_true", help="не копировать JSON в буфер обмена")
     ap.add_argument("--pdf", action="store_true", help="сделать лист преподавателя (PDF)")
