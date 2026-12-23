@@ -1,6 +1,6 @@
 ---
 type: homework
-student: <Имя Фамилия>
+student: <Имя или псевдоним>
 date: <ГГГГ-ММ-ДД>
 topic: <Тема> — домашнее задание
 width: 620

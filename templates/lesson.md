@@ -1,6 +1,6 @@
 ---
 type: lesson
-student: <Имя Фамилия>
+student: <Имя или псевдоним>
 date: <ГГГГ-ММ-ДД>
 topic: <Тема>
 width: 620
